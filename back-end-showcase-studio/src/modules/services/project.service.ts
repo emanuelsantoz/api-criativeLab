@@ -300,6 +300,9 @@ export class ProjectService {
   }
 
   async canManageProject(id: string, userId: string, role: string) {
+    // Community sessions must use the dedicated edit workflow, which withdraws
+    // approved projects and enforces the rejected/concurrency rules atomically.
+    if (role === 'COMMUNITY_MEMBER') return false;
     const project = await prisma.project.findUnique({ where: { id }, select: { createdById: true } });
     if (!project) return false;
     return role === 'ADMIN' || role === 'COORDENADOR' || project.createdById === userId;

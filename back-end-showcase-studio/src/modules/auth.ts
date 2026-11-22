@@ -33,10 +33,10 @@ export const requireAuth: MiddlewareHandler = async (c, next) => {
       role: tokenUser.communityAccess ? 'COMMUNITY_MEMBER' : user.role,
       communityEnabled: user.communityEnabled,
     });
-    await next();
   } catch {
     return c.json({ error: 'Unauthorized', message: 'Invalid or expired token.' }, 401);
   }
+  await next();
 };
 
 export const requireModerator: MiddlewareHandler = async (c, next) => {
